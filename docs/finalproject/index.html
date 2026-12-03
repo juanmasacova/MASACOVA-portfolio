@@ -166,7 +166,7 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <img src="p2_cad_side_view.png" alt="Side view of the second prototype: the barrel riding on rollers inside the frame, with the carriage housing on the right">
 
 <h2>Week 2 Objective</h2>
-<p>Week 1 showed that the barrel could spin on rollers and that a lobe could push the blade inward. It could not hold a tube or feed one through, so Week 2 is about turning that motion demo into something that can cut. The final prototype has to use at least two of our three processes, and ours uses all three: FDM, SLA on the Form 4, and the laser cutter. James McAdam and I split the build. I took the rollers, the uprights, the flexure for blade depth, and the FDM printing. James took the tube clamp, the laser-cut plates, and the SLA blade clamp, and his part of the work is documented on <a href="https://jmcadam4.github.io/James-McAdam-MEGR-2156-lab/finalprojectpt2/">his Part 2 page</a>.</p>
+<p>Week 1 showed that the barrel could spin on rollers and that a lobe could push the blade inward. It could not hold a tube or feed one through, so Week 2 is about turning that motion demo into something that can cut. The final prototype has to use at least two of our three processes, and ours uses all three: FDM, SLA on the Form 4, and the laser cutter. James McAdam and I split the build. My focus was fabrication and how the design accounts for it: choosing which process makes each part, the flexure for blade depth, the rollers and uprights, and the FDM printing. James focused on the tube clamp mechanism, the laser-cut plates, and the SLA blade clamp, and his part of the work is documented on <a href="https://jmcadam4.github.io/James-McAdam-MEGR-2156-lab/finalprojectpt2/">his Part 2 page</a>.</p>
 
 <h2>Peer Feedback</h2>
 <!-- TODO (Juan): add the worksheet images of the peer feedback here. -->
@@ -209,6 +209,19 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <!-- TODO (Juan): a parametric feature in your own parts (roller diameter, pin hole, flexure thickness?) and a screenshot of the variable table. Confirm what each variable above actually drives. -->
 
 <h2>Manufacturing</h2>
+
+<h3>Designing for Manufacturing</h3>
+<p>Every part was assigned to a process before it was detailed, based on what that process can hold.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Part</th><th>Process</th><th>Why this process</th></tr>
+<tr><td>Barrel, rollers, pins, uprights</td><td>FDM</td><td>Large, low-precision structure that is cheap to reprint. Pins and load-bearing parts are oriented so the load runs along the layers (see FDM Anisotropy).</td></tr>
+<tr><td>Blade depth flexure</td><td>FDM</td><td>A bending part needs no sliding clearance, so it avoids the tolerance FDM cannot hold.</td></tr>
+<tr><td>Carriage plates</td><td>Laser-cut plywood</td><td>Accurate outlines and hole positions for the tight-fit parts.</td></tr>
+<tr><td>Blade clamp plate</td><td>SLA (Form 4)</td><td>Small, fine-featured part that holds the razor blade; fits well under the one-quarter build plate limit.</td></tr>
+</table>
+</div>
+<!-- TODO (Juan): confirm the orientation note and the process for each row; edit anything that does not match what you actually did. -->
 
 <h3>FDM Printing</h3>
 <p>I printed the FDM parts: the barrel, the rollers and pins, the uprights, and the flexure.</p>
