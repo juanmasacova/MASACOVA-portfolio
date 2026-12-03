@@ -135,7 +135,7 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <p>The goal is to find issues we have not addressed yet and to show that the motion can be done rigidly and predictably without excessive binding. The prototype is fully FDM printed, but part of the point is to identify which parts would suit a different process. It also has to confirm which electronics package suits the design, so we can order parts in time for assembly.</p>
 
 <h3>Prints</h3>
-<p>The prototype took four prints because of the number of parts. The first two ran overnight on our personal printers, a Bambu Lab A1 and a P1S. The A1 print with the barrel and the bottom of the stand succeeded. The P1S print failed because of a clogged nozzle, and only the rollers finished. The remaining parts were printed in the lab on the Prusa Core One printers.</p>
+<p>The prototype took four prints because of the number of parts. The first two ran overnight on our personal printers, a Bambu Lab A1 and a P1S. The A1 print with the barrel and the bottom of the stand succeeded. The P1S print failed because of a clogged nozzle, and only the rollers finished. The remaining parts were reprinted in the lab on the Prusa Core One printers and finished just in time for assembly and the in-class showcase. Because the top half of the stand failed, only the bottom half was shown in class, but the motion is the same either way.</p>
 <div class="img-row">
 <img src="slicer_a1_barrel_stand.jpg" alt="Bambu Studio plate for the A1 with the barrel and the bottom of the stand in PLA at 0.25 mm layers">
 <img src="slicer_p1s_failed.jpg" alt="Bambu Studio plate for the P1S, a 6 hour 12 minute print using 217.69 g of PLA">
@@ -188,8 +188,8 @@ title: "Final Project – Rotary Medical Tube Cutter"
 
 <h3>My Reflection on the Feedback</h3>
 <p>Both reviewers agreed the manufacturing plan was sound: FDM for the large rotating parts and a precise process for the cutting feature. That matched how we had already split the parts. Jack's point that SLA suits the cutting feature lines up with moving the blade clamp to the Form 4.</p>
-<p>Both also asked for more visuals to explain the problem. That was fair, since the problem is easy to describe but hard to picture. The page now shows the existing cutter, the microscope plate, and CAD of the new design next to the explanation.</p>
-<p>Andy's iteration comments were the most useful for the design: the connection of the cutting device and sagging inside the barrel. Both point at how the blade carriage is held, which is the area the Week 2 flexure and the laser-cut carriage plates address. His handle idea would make the barrel easier to turn by hand, and I have not added one yet.</p>
+<p>Both also asked for more visuals to explain the problem. That was fair, since the problem is easy to describe but hard to picture. The page now shows the existing cutter, the microscope plate, and CAD of the new design next to the explanation, and the one-slide summary leads with what the cutter does and shows the assembly in section.</p>
+<p>Andy's iteration comments were the most useful for the design: the connection of the cutting device and sagging inside the barrel. Both point at how the blade carriage is held, which is the area the Week 2 flexure and the laser-cut carriage plates address. His handle idea would make the barrel easier to turn by hand. The final CAD has no handle, so it stays on the list for the next loop.</p>
 <!-- TODO (Juan): edit this reflection into your own voice, and state precisely what you changed because of the feedback (for example whether you added a handle or any internal supports). -->
 
 <h2>Refinement</h2>
@@ -199,19 +199,23 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <tr><th>Area</th><th>Prototype 1</th><th>Prototype 2</th><th>Why</th><th>Owner</th></tr>
 <tr><td>Tube path</td><td>None, motion demo only</td><td>Tube feeds through the center of the barrel</td><td>A real cut needs a tube in the cutting zone</td><td>Both</td></tr>
 <tr><td>Blade depth</td><td>Depth slide pushed by a lobe</td><td>Flexure that bends to move the blade</td><td>Printed sliding parts cannot hold the clearance a slide needs</td><td>Me</td></tr>
-<tr><td>Stand and rollers</td><td>Upright stand with rollers on top and bottom</td><td>Updated upright with a cradle for the barrel, and four rollers under it spaced 30&deg; apart</td><td>Keeps the barrel centered on its axis while it spins</td><td>Me</td></tr>
+<tr><td>Stand and rollers</td><td>Upright stand with rollers on top and bottom</td><td>Updated upright with a cradle for the barrel, and eight rollers around the cylinder</td><td>Keeps the barrel centered on its axis while it spins</td><td>Me</td></tr>
 <tr><td>Tube holding</td><td>None</td><td>Geared clamp based on a four-bar linkage</td><td>Holds the tube centered so it cannot spin with the blade</td><td>James (design), both (fabrication)</td></tr>
 <tr><td>Carriage mounting</td><td>Bolted into the side of the barrel</td><td>Two laser-cut plates that fit inside the barrel</td><td>The laser cutter is more accurate than FDM for the tight-fit parts</td><td>James (design), me (fabrication)</td></tr>
 <tr><td>Blade clamp</td><td>FDM</td><td>SLA (Form 4)</td><td>Small, precise part that holds the razor blade</td><td>James (design), me (fabrication)</td></tr>
 </table>
 </div>
 
+<h3>Why the Blade Rotates</h3>
+<p>There are two main ways to cut these tubes: chop straight through, or cut around the perimeter while deepening the incision until the tube is fully cut. Chopping deforms the tube, so the design uses the second method. That raises the next question, which is whether the blade or the tube rotates. We rotate the blade, for two reasons. Rotating the tube would need a lot of torque, because the tube would be in torsion, and a tube that spins can flop. The blade is a Derby Professional single-edge razor blade, and the design handles tubes from 0.21 to 0.40 in.</p>
+<p>The final design has three subassemblies. The carriage holds the razor mechanism and the internal structures inside the cylinder. The cylinder seats on eight rollers set into the frame. The clamp holds the tube.</p>
+
 <h3>Flexure Instead of a Slide</h3>
 <p>The first prototype pushed a depth slide along a printed track. A slide only works smoothly if the clearance around it is small and consistent, and an FDM print cannot guarantee that. A flexure avoids the problem because there is no gap to hold: the part bends elastically to bring the blade toward the tube and springs back when the push is released. A production version would use a machined slide, which is stiffer and more repeatable, but for a printed prototype the flexure is the better choice.</p>
 <!-- TODO (Juan): flexure details only you know: material, thickness, how much travel it gives, and whether it fatigued or cracked during testing. -->
 
 <h3>Stand and Rollers</h3>
-<p>The upright was redrawn so the barrel sits in a semicircular cradle, with a center post and a split block on top. The rollers sit under the barrel, four of them spaced 30&deg; apart, located from the two barrel diameters shown in the layout sketch.</p>
+<p>The upright was redrawn so the barrel sits in a semicircular cradle, with a center post and a split block on top. The cylinder seats on eight rollers set into the frame around it, as the front section view later on this page shows. The layout sketch below locates the rollers from the two barrel diameters.</p>
 <!-- TODO (Juan): did the Week 1 roller test show anything that made you change the layout (binding, wobble, the original two-top-two-bottom plan)? Did the 15&deg; lobe bind? -->
 
 <h3>CAD</h3>
@@ -315,7 +319,19 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <!-- TODO (Juan): the wash and cure you actually did and the fit result, such as hole diameter before vs. after cure compared to CAD. -->
 
 <h2>Final Prototype</h2>
-<!-- TODO (Juan): photos of the assembled prototype from a few angles, a close-up of the blade carriage, and the test result: did it cut a tube? A cut face next to one from the pneumatic cutter would be ideal. -->
+<img src="p2_final_assembly_render.jpg" alt="Render of the full assembly: the cylinder seated on orange rollers in the frame, with the carriage and blade at the right end">
+<p><strong>Full assembly.</strong> The cylinder sits on its rollers inside the frame, and the carriage with the blade is at the end where the tube is cut.</p>
+<div class="img-row">
+<img src="p2_fig1_side_section.jpg" alt="Side section view of the full assembly showing the cylinder, rollers, carriage, and blade">
+<img src="p2_fig4_front_section_rollers.jpg" alt="Front section view with eight orange rollers around the cylinder and the carriage inside">
+</div>
+<div class="img-row">
+<img src="p2_fig3_carriage_assembly.jpg" alt="Carriage assembly: two round plates joined by the internal structure, with the blade holder on the front plate">
+<img src="p2_fig2_clamp_assembly.jpg" alt="Clamp assembly: geared jaws around a center hole with the linkage parts beside them">
+</div>
+<p><strong>Section views and subassemblies.</strong> Top left: side section of the full assembly. Top right: front section showing the eight rollers around the cylinder. Bottom left: the carriage. Bottom right: the clamp.</p>
+<p>The three subassemblies fit together in this order of nesting: the carriage goes inside the cylinder, the cylinder seats on the eight rollers in the frame, and the clamp holds the tube on the axis of the cylinder. Parts made by FDM (the cylinder, frame, rollers, and internal carriage parts), laser cutting (the carriage plates), and SLA (the blade clamp) all meet in this assembly, so each interface had to be dimensioned with the process that made each side in mind.</p>
+<!-- TODO (Juan): photos of the physical prototype from a few angles, a close-up of the blade carriage, and the test result: did it cut a tube? A cut face next to one from the pneumatic cutter would be ideal. -->
 
 <h2>Assembly and Use Instructions</h2>
 <h3>Replacing the Blade</h3>
@@ -334,7 +350,9 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <!-- TODO (Juan): assembly steps for the parts you built (barrel into the uprights, rollers and pins, flexure). -->
 
 <h2>Presentation</h2>
-<!-- TODO (Juan): image of your one-slide summary, and a note on the 1-minute practice and the peer you presented to. -->
+<img src="p2_one_slide_summary.jpg" alt="One-slide project summary: what the cutter does, what we found about cutting methods and why the blade rotates, the components, and four CAD figures">
+<p>This is the one-slide summary James and I presented. It states what the cutter does, explains why the blade rotates instead of the tube, names the three components, and shows the assembly in section.</p>
+<p>Download: <a href="2156L%20Final%20Project%20slide.pdf" download>One-slide summary (PDF)</a></p>
 
 <h2>Final Video</h2>
 <!-- TODO (Juan): 1 to 2 minute video: the problem and motivation, the manufactured solution, and how FDM and SLA were used. -->
@@ -357,9 +375,10 @@ title: "Final Project – Rotary Medical Tube Cutter"
 </div>
 
 <h2>Lessons Learned</h2>
-<p>Splitting the Week 1 prints across our personal printers overnight saved lab time, but a failure was not caught until morning. The clogged nozzle on the P1S cost us parts and forced reprints in the lab right before the in-class showcase.</p>
-<p>In Week 2 the larger lesson was designing around what each process can do. A sliding fit looks simple in CAD, but printed parts cannot hold the clearance it needs, so I replaced the slide with a flexure that needs no clearance at all. The parts that do need tight tolerances went to the laser cutter and the Form 4, which are better suited to them.</p>
-<!-- TODO (Juan): what you would change in the next loop of the spiral, anything learned from assembly and testing, and the hours you spent. -->
+<p>Splitting the Week 1 prints across our personal printers overnight saved lab time, but a failure was not caught until morning. The clogged nozzle on the P1S cost us the top half of the stand and forced reprints in the lab right before the in-class showcase.</p>
+<p>In Week 2 the larger lesson was designing around what each process can do. A sliding fit looks simple in CAD, but printed parts cannot hold the clearance it needs, so I replaced the slide with a flexure that needs no clearance at all. The parts that do need tight tolerances went to the laser cutter and the Form 4, which are better suited to them. The structure stayed in FDM, where size and print cost matter more than precision. Choosing the process for each feature before drawing it saved reprints.</p>
+<p>The next loop of the spiral would replace the flexure with a machined slide, which is stiffer and more repeatable than a printed part, and add motorized rotation and feed with the controls described in the Week 1 challenges. Peer feedback also points to a handle for turning the barrel and a stiffer connection for the cutting device.</p>
+<!-- TODO (Juan): hours spent on Week 2, and anything learned from assembly and testing that is not covered above. -->
 
 <h2>Sources</h2>
 <ol>
