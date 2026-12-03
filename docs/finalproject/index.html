@@ -166,7 +166,7 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <img src="p2_cad_side_view.png" alt="Side view of the second prototype: the barrel riding on rollers inside the frame, with the carriage housing on the right">
 
 <h2>Week 2 Objective</h2>
-<p>Week 1 showed that the barrel could spin on rollers and that a lobe could push the blade inward. It could not hold a tube or feed one through, so Week 2 is about turning that motion demo into something that can cut. The final prototype has to use at least two of our three processes, and ours uses all three: FDM, SLA on the Form 4, and the laser cutter. James McAdam and I split the build. My focus was fabrication and how the design accounts for it: choosing which process makes each part, the flexure for blade depth, the rollers and uprights, and the FDM printing. James focused on the tube clamp mechanism, the laser-cut plates, and the SLA blade clamp, and his part of the work is documented on <a href="https://jmcadam4.github.io/James-McAdam-MEGR-2156-lab/finalprojectpt2/">his Part 2 page</a>.</p>
+<p>Week 1 showed that the barrel could spin on rollers and that a lobe could push the blade inward. It could not hold a tube or feed one through, so Week 2 is about turning that motion demo into something that can cut. The final prototype has to use at least two of our three processes, and ours uses all three: FDM, SLA on the Form 4, and the laser cutter. James McAdam and I split the build. My focus was fabrication and how the design accounts for it: choosing which process makes each part, running the FDM, laser, and SLA jobs, and the flexure, rollers, and uprights. James focused on the design of the tube clamp and the carriage, and his part of the work is documented on <a href="https://jmcadam4.github.io/James-McAdam-MEGR-2156-lab/finalprojectpt2/">his Part 2 page</a>.</p>
 
 <h2>Peer Feedback</h2>
 <p>Two classmates filled out the five-question peer feedback worksheet while James and I presented. Andy Chwalik's worksheet is on the first two images, and Jack Brandon's is on the third.</p>
@@ -200,9 +200,9 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <tr><td>Tube path</td><td>None, motion demo only</td><td>Tube feeds through the center of the barrel</td><td>A real cut needs a tube in the cutting zone</td><td>Both</td></tr>
 <tr><td>Blade depth</td><td>Depth slide pushed by a lobe</td><td>Flexure that bends to move the blade</td><td>Printed sliding parts cannot hold the clearance a slide needs</td><td>Me</td></tr>
 <tr><td>Stand and rollers</td><td>Upright stand with rollers on top and bottom</td><td>Updated upright with a cradle for the barrel, and four rollers under it spaced 30&deg; apart</td><td>Keeps the barrel centered on its axis while it spins</td><td>Me</td></tr>
-<tr><td>Tube holding</td><td>None</td><td>Geared clamp based on a four-bar linkage</td><td>Holds the tube centered so it cannot spin with the blade</td><td>James</td></tr>
-<tr><td>Carriage mounting</td><td>Bolted into the side of the barrel</td><td>Two laser-cut plates that fit inside the barrel</td><td>The laser cutter is more accurate than FDM for the tight-fit parts</td><td>James</td></tr>
-<tr><td>Blade clamp</td><td>FDM</td><td>SLA (Form 4)</td><td>Small, precise part that holds the razor blade</td><td>James</td></tr>
+<tr><td>Tube holding</td><td>None</td><td>Geared clamp based on a four-bar linkage</td><td>Holds the tube centered so it cannot spin with the blade</td><td>James (design), both (fabrication)</td></tr>
+<tr><td>Carriage mounting</td><td>Bolted into the side of the barrel</td><td>Two laser-cut plates that fit inside the barrel</td><td>The laser cutter is more accurate than FDM for the tight-fit parts</td><td>James (design), me (fabrication)</td></tr>
+<tr><td>Blade clamp</td><td>FDM</td><td>SLA (Form 4)</td><td>Small, precise part that holds the razor blade</td><td>James (design), me (fabrication)</td></tr>
 </table>
 </div>
 
@@ -221,7 +221,13 @@ title: "Final Project – Rotary Medical Tube Cutter"
 </div>
 <img src="p2_cad_roller_layout.png" alt="Roller layout sketch: four rollers spaced 30 degrees apart under the barrel, with dimensions in inches" style="max-width:560px">
 <p><strong>Left to right:</strong> front view of the assembly, the updated upright, and the roller layout sketch. The sketch dimensions, in inches, set the pin holes, the roller diameter, and the two barrel diameters the rollers are located from.</p>
-<!-- TODO (Juan): CAD views of the flexure, and a download link to the final STL/STEP like in Week 1. -->
+<div class="img-row">
+<img src="p2_cad_carriage_front.png" alt="CAD of the carriage: two round plates inside the barrel, with the blade holder and the microscope-side opening on the front plate">
+<img src="p2_cad_carriage_side.png" alt="Side CAD of the carriage with the push rod on top, the plates holding the internal parts, and the blade at the bottom">
+<img src="p2_cad_clamp.png" alt="CAD of the tube clamp: two geared jaws around a center hole, with the linkage parts below">
+</div>
+<p><strong>Carriage and clamp CAD.</strong> Left and middle: the carriage with its two plates and the blade. Right: the geared tube clamp.</p>
+<!-- TODO (Juan): CAD view of the flexure, and a download link to the final STL/STEP like in Week 1. -->
 
 <h3>Parametric Design</h3>
 <p>The carriage and clamp were modeled around parameters, so most of their dimensions change from a variable table instead of by editing sketches. The threaded insert holes are one example: <code>#tap_d</code>, <code>#hs_d</code>, and <code>#hs_dep</code> set the tap hole diameter, the insert hole diameter, and the insert hole depth. If the first test fit showed the holes were wrong for the inserts, changing one value would update every hole at once.</p>
@@ -234,23 +240,79 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <div class="table-wrap">
 <table>
 <tr><th>Part</th><th>Process</th><th>Why this process</th></tr>
-<tr><td>Barrel, rollers, pins, uprights</td><td>FDM</td><td>Large, low-precision structure that is cheap to reprint. Pins and load-bearing parts are oriented so the load runs along the layers (see FDM Anisotropy).</td></tr>
+<tr><td>Barrel shell, uprights, rollers, internal carriage parts, clamp links</td><td>FDM</td><td>Large or low-precision parts that are cheap to reprint. Load-bearing parts should be oriented so the load runs along the layers (see FDM Anisotropy).</td></tr>
 <tr><td>Blade depth flexure</td><td>FDM</td><td>A bending part needs no sliding clearance, so it avoids the tolerance FDM cannot hold.</td></tr>
-<tr><td>Carriage plates</td><td>Laser-cut plywood</td><td>Accurate outlines and hole positions for the tight-fit parts.</td></tr>
+<tr><td>Carriage plates (5 parts)</td><td>Laser-cut plywood</td><td>Accurate outlines and hole positions for the tight-fit parts.</td></tr>
 <tr><td>Blade clamp plate</td><td>SLA (Form 4)</td><td>Small, fine-featured part that holds the razor blade; fits well under the one-quarter build plate limit.</td></tr>
 </table>
 </div>
 <!-- TODO (Juan): confirm the orientation note and the process for each row; edit anything that does not match what you actually did. -->
 
 <h3>FDM Printing</h3>
-<p>I printed the FDM parts: the barrel, the rollers and pins, the uprights, and the flexure.</p>
-<!-- TODO (Juan): FDM print table (part, printer, material, layer height, infill, time, result) in the same format as the Week 1 print log, plus slicer screenshots. Only list parts you actually printed. -->
+<p>The Week 2 FDM parts came from three print jobs. The structure and everything that did not need tight tolerances stayed in FDM: the barrel shell, the internal carriage parts, the clamp links, the uprights, and the rollers.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Job</th><th>Printer</th><th>Material</th><th>Settings</th><th>Parts</th><th>Time and filament</th></tr>
+<tr><td>1</td><td>Prusa Core One, 0.4 mm nozzle</td><td>PETG</td><td>0.20 mm SPEED, 35% infill, supports for enforcers only</td><td>Barrel shell, carriage parts (depth collar, sample stop, front and rear clips, lobe and push rod), clamp parts (coupler, carrier jaw, cranks A and B)</td><td>18 h 49 min, 623.66 g</td></tr>
+<tr><td>2</td><td>Bambu Lab P1S, 0.4 mm nozzle</td><td>PLA</td><td>0.20 mm Standard, 3 wall loops</td><td>Uprights with the semicircular barrel cradle, and a mounting block</td><td>Not recorded</td></tr>
+<tr><td>3</td><td>Prusa Core One, 0.4 mm nozzle</td><td>PLA</td><td>0.20 mm SPEED, 15% infill</td><td>8 rollers</td><td>2 h 21 min, 88.89 g</td></tr>
+</table>
+</div>
+<img src="p2_slicer_prusa_barrel_carriage_clamp.jpg" alt="PrusaSlicer plate with the barrel shell, the carriage parts, and the clamp parts in PETG, estimated 18 hours 49 minutes and 623.66 grams">
+<p><strong>Job 1.</strong> The barrel shell and the small carriage and clamp parts share one plate.</p>
+<div class="img-row">
+<img src="p2_slicer_bambu_uprights.jpg" alt="Bambu Studio plate for the P1S with two semicircular upright cradles and a block, PLA at 0.20 mm Standard">
+<img src="p2_slicer_prusa_rollers.jpg" alt="PrusaSlicer plate with eight rollers in PLA, 2 hours 21 minutes and 88.89 grams">
+</div>
+<p><strong>Jobs 2 and 3.</strong> Left: the uprights on the P1S. Right: eight rollers on a Prusa Core One.</p>
+<!-- TODO (Juan): confirm the material for each job (the part names on plate 1 say PLA but the filament profile is PETG), the print time for job 2, and why there are eight rollers when the layout uses four (spares?). -->
 
 <h3>Laser Cutting</h3>
-<p>James laid out and cut the plates that fit inside the barrel: two round plates and three rectangular plates with tabs, cut from 0.25 in plywood on the Epilog LA 3 in three passes. The cut plates hold the carriage together and fit against my barrel and uprights, so the barrel and the plates had to be dimensioned to each other. Full settings and cutting videos are on <a href="https://jmcadam4.github.io/James-McAdam-MEGR-2156-lab/finalprojectpt2/#laser-cutting">his page</a>.</p>
+<div class="img-row">
+<img src="p2_laser_inkscape_layout.png" alt="Inkscape layout with three rectangular tabbed plates and two round plates with slots and a center hole">
+<img src="p2_laser_epilog_job.png" alt="Epilog job manager with the cut paths overlaid on the camera view of the plywood, vector process at 15 percent speed, 100 percent power, 3 cycles">
+</div>
+<p>The flat parts were laid out in Inkscape: two round plates that fit inside the barrel and three rectangular plates with tabs, five parts in one job. The drawing was sent to the Epilog LA 3 and lined up on the camera view of the plywood sheet. Wood was the right choice for these parts because the plates set the position of the sliding parts, and the laser holds outlines and hole positions much more accurately than FDM.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Setting</th><th>Value</th></tr>
+<tr><td>Machine</td><td>Epilog LA 3</td></tr>
+<tr><td>Material</td><td>Plywood, 0.25 in</td></tr>
+<tr><td>Process</td><td>Vector</td></tr>
+<tr><td>Speed / power / frequency</td><td>15% / 100% / 100%</td></tr>
+<tr><td>Cycles</td><td>3</td></tr>
+<tr><td>Vector sorting</td><td>Inside-out</td></tr>
+<tr><td>Focus</td><td>Plunger</td></tr>
+<tr><td>Estimated run time</td><td>22 min 37 s</td></tr>
+</table>
+</div>
+<p>Inside-out sorting cuts the holes and slots before the outlines, so each part stays held in the sheet while its inner features are cut. Three passes at low speed were needed to get through the full 0.25 in of plywood.</p>
+<video controls muted loop playsinline preload="metadata" style="max-width:100%; max-height:600px; margin:1rem auto; display:block;">
+  <source src="laser_cut_1.mp4" type="video/mp4">
+</video>
+<div class="img-row">
+<video controls muted loop playsinline preload="metadata" style="max-height:500px;"><source src="laser_cut_2.mp4" type="video/mp4"></video>
+<video controls muted loop playsinline preload="metadata" style="max-height:500px;"><source src="laser_cut_3.mp4" type="video/mp4"></video>
+</div>
+<!-- TODO (Juan): was the kerf compensated in the drawing? The job offset is 0. If the fit-critical slots were not adjusted for kerf (see Laser Cut Kerf above), say how the fit turned out. -->
 
 <h3>SLA Printing</h3>
-<p>James printed the blade clamp plate on the Form 4 in Grey V5 at 0.100 mm layers, a 27 minute print that takes up a small corner of the build plate, well under the one-quarter limit. The research that applies to it is in the <a href="#sla-shrinkage-heading">SLA Shrinkage</a> section above: Formlabs compensates for shrinkage in its print settings, and the Form 4 tolerance is &plusmn;0.15% on features up to 30 mm, so the blade screw holes are the dimension to check against the hardware after curing. See <a href="https://jmcadam4.github.io/James-McAdam-MEGR-2156-lab/finalprojectpt2/#sla-printing">his page</a> for the print details.</p>
+<img src="p2_sla_preform_blade_clamp.png" alt="PreForm with the blade clamp plate on supports and a raft on the Form 4 build plate, a 27 minute print" style="max-width:560px">
+<p>The blade clamp plate is the SLA part. It is small and has to hold the razor blade flat and in the right place, so it benefits from SLA's fine detail and even strength in every direction. It takes up a small corner of the Form 4 build plate, well under the one-quarter limit.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Setting</th><th>Value</th></tr>
+<tr><td>Printer</td><td>Formlabs Form 4</td></tr>
+<tr><td>Material</td><td>Grey V5</td></tr>
+<tr><td>Layer thickness</td><td>0.100 mm</td></tr>
+<tr><td>Layers</td><td>159</td></tr>
+<tr><td>Print time</td><td>27 min</td></tr>
+<tr><td>Volume (model / supports / raft)</td><td>0.76 / 0.43 / 1.84 mL (3.03 mL total)</td></tr>
+<tr><td>Support touchpoints</td><td>52</td></tr>
+</table>
+</div>
+<p><strong>Shrinkage.</strong> As covered in the <a href="#sla-shrinkage-heading">SLA Shrinkage</a> research above, Formlabs builds shrinkage compensation into the print settings, so the part should come out near its CAD size if the wash and cure steps are followed. For this part, the dimension that matters is the pair of screw holes that hold the blade, so those are what get checked against the hardware after curing.</p>
+<!-- TODO (Juan): the wash and cure you actually did and the fit result, such as hole diameter before vs. after cure compared to CAD. -->
 
 <h2>Final Prototype</h2>
 <!-- TODO (Juan): photos of the assembled prototype from a few angles, a close-up of the blade carriage, and the test result: did it cut a tube? A cut face next to one from the pneumatic cutter would be ideal. -->
