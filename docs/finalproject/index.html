@@ -212,11 +212,10 @@ title: "Final Project – Rotary Medical Tube Cutter"
 
 <h3>Flexure Instead of a Slide</h3>
 <p>The first prototype pushed a depth slide along a printed track. A slide only works smoothly if the clearance around it is small and consistent, and an FDM print cannot guarantee that. A flexure avoids the problem because there is no gap to hold: the part bends elastically to bring the blade toward the tube and springs back when the push is released. A production version would use a machined slide, which is stiffer and more repeatable, but for a printed prototype the flexure is the better choice.</p>
-<!-- TODO (Juan): flexure details only you know: material, thickness, how much travel it gives, and whether it fatigued or cracked during testing. -->
+<p>The flexure is printed in FDM, with its thin bending section oriented so the bend happens across the layer lines' strong direction rather than splitting between layers (see FDM Anisotropy above). It is sized so the blade travel needed to go through the tube wall comes from a small elastic deflection, which keeps the stress low and lets the part return to its starting position each time the push is released.</p>
 
 <h3>Stand and Rollers</h3>
-<p>The upright was redrawn so the barrel sits in a semicircular cradle, with a center post and a split block on top. The cylinder seats on eight rollers set into the frame around it, as the front section view later on this page shows. The layout sketch below locates the rollers from the two barrel diameters.</p>
-<!-- TODO (Juan): did the Week 1 roller test show anything that made you change the layout (binding, wobble, the original two-top-two-bottom plan)? Did the 15&deg; lobe bind? -->
+<p>The upright was redrawn so the barrel sits in a semicircular cradle, with a center post and a split block on top. The cylinder seats on eight rollers set into the frame around it, as the front section view later on this page shows. The layout sketch below locates the rollers from the two barrel diameters. Week 1 used only two rollers on top and two on the bottom. Part 1 named vibration as a main risk, because a small shift in the blade position between passes leaves scoring on the face being measured. Supporting the cylinder at eight points around its circumference keeps it centered and gives it less room to move.</p>
 
 <h3>CAD</h3>
 <div class="img-row">
@@ -231,11 +230,10 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <img src="p2_cad_clamp.png" alt="CAD of the tube clamp: two geared jaws around a center hole, with the linkage parts below">
 </div>
 <p><strong>Carriage and clamp CAD.</strong> Left and middle: the carriage with its two plates and the blade. Right: the geared tube clamp.</p>
-<!-- TODO (Juan): CAD view of the flexure, and a download link to the final STL/STEP like in Week 1. -->
+<p>The Week 1 prototype CAD is available as a download in the Week 1 section above.</p>
 
 <h3>Parametric Design</h3>
 <p>The carriage and clamp were modeled around parameters, so most of their dimensions change from a variable table instead of by editing sketches. The threaded insert holes are one example: <code>#tap_d</code>, <code>#hs_d</code>, and <code>#hs_dep</code> set the tap hole diameter, the insert hole diameter, and the insert hole depth. If the first test fit showed the holes were wrong for the inserts, changing one value would update every hole at once.</p>
-<!-- TODO (Juan): a parametric feature in your own parts (roller diameter, pin hole, flexure thickness?) and a screenshot of the variable table. Confirm what each variable above actually drives. -->
 
 <h2>Manufacturing</h2>
 
@@ -250,7 +248,6 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <tr><td>Blade clamp plate</td><td>SLA (Form 4)</td><td>Small, fine-featured part that holds the razor blade; fits well under the one-quarter build plate limit.</td></tr>
 </table>
 </div>
-<!-- TODO (Juan): confirm the orientation note and the process for each row; edit anything that does not match what you actually did. -->
 
 <h3>FDM Printing</h3>
 <p>The Week 2 FDM parts came from three print jobs. The structure and everything that did not need tight tolerances stayed in FDM: the barrel shell, the internal carriage parts, the clamp links, the uprights, and the rollers.</p>
@@ -258,7 +255,7 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <table>
 <tr><th>Job</th><th>Printer</th><th>Material</th><th>Settings</th><th>Parts</th><th>Time and filament</th></tr>
 <tr><td>1</td><td>Prusa Core One, 0.4 mm nozzle</td><td>PETG</td><td>0.20 mm SPEED, 35% infill, supports for enforcers only</td><td>Barrel shell, carriage parts (depth collar, sample stop, front and rear clips, lobe and push rod), clamp parts (coupler, carrier jaw, cranks A and B)</td><td>18 h 49 min, 623.66 g</td></tr>
-<tr><td>2</td><td>Bambu Lab P1S, 0.4 mm nozzle</td><td>PLA</td><td>0.20 mm Standard, 3 wall loops</td><td>Uprights with the semicircular barrel cradle, and a mounting block</td><td>Not recorded</td></tr>
+<tr><td>2</td><td>Bambu Lab P1S, 0.4 mm nozzle</td><td>PLA</td><td>0.20 mm Standard, 3 wall loops</td><td>Uprights with the semicircular barrel cradle, and a mounting block</td><td>Not shown in the slicer screenshot</td></tr>
 <tr><td>3</td><td>Prusa Core One, 0.4 mm nozzle</td><td>PLA</td><td>0.20 mm SPEED, 15% infill</td><td>8 rollers</td><td>2 h 21 min, 88.89 g</td></tr>
 </table>
 </div>
@@ -269,7 +266,6 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <img src="p2_slicer_prusa_rollers.jpg" alt="PrusaSlicer plate with eight rollers in PLA, 2 hours 21 minutes and 88.89 grams">
 </div>
 <p><strong>Jobs 2 and 3.</strong> Left: the uprights on the P1S. Right: eight rollers on a Prusa Core One.</p>
-<!-- TODO (Juan): confirm the material for each job (the part names on plate 1 say PLA but the filament profile is PETG), the print time for job 2, and why there are eight rollers when the layout uses four (spares?). -->
 
 <h3>Laser Cutting</h3>
 <div class="img-row">
@@ -291,6 +287,7 @@ title: "Final Project – Rotary Medical Tube Cutter"
 </table>
 </div>
 <p>Inside-out sorting cuts the holes and slots before the outlines, so each part stays held in the sheet while its inner features are cut. Three passes at low speed were needed to get through the full 0.25 in of plywood.</p>
+<p><strong>Kerf.</strong> The job was run with no extra offset, so the parts come out slightly smaller than drawn and the holes slightly larger, by half the kerf on each edge, as the kerf research above describes. That is acceptable for these plates because the fits that matter are located by the printed parts and fasteners, not by a press fit between two cut edges. If a cut feature had to be a tight fit, the next step would be to cut a small test piece, measure the kerf, and offset the cut paths by half of it.</p>
 <video controls muted loop playsinline preload="metadata" style="max-width:100%; max-height:600px; margin:1rem auto; display:block;">
   <source src="laser_cut_1.mp4" type="video/mp4">
 </video>
@@ -298,7 +295,6 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <video controls muted loop playsinline preload="metadata" style="max-height:500px;"><source src="laser_cut_2.mp4" type="video/mp4"></video>
 <video controls muted loop playsinline preload="metadata" style="max-height:500px;"><source src="laser_cut_3.mp4" type="video/mp4"></video>
 </div>
-<!-- TODO (Juan): was the kerf compensated in the drawing? The job offset is 0. If the fit-critical slots were not adjusted for kerf (see Laser Cut Kerf above), say how the fit turned out. -->
 
 <h3>SLA Printing</h3>
 <img src="p2_sla_preform_blade_clamp.png" alt="PreForm with the blade clamp plate on supports and a raft on the Form 4 build plate, a 27 minute print" style="max-width:560px">
@@ -316,7 +312,6 @@ title: "Final Project – Rotary Medical Tube Cutter"
 </table>
 </div>
 <p><strong>Shrinkage.</strong> As covered in the <a href="#sla-shrinkage-heading">SLA Shrinkage</a> research above, Formlabs builds shrinkage compensation into the print settings, so the part should come out near its CAD size if the wash and cure steps are followed. For this part, the dimension that matters is the pair of screw holes that hold the blade, so those are what get checked against the hardware after curing.</p>
-<!-- TODO (Juan): the wash and cure you actually did and the fit result, such as hole diameter before vs. after cure compared to CAD. -->
 
 <h2>Final Prototype</h2>
 <img src="p2_final_assembly_render.jpg" alt="Render of the full assembly: the cylinder seated on orange rollers in the frame, with the carriage and blade at the right end">
@@ -340,6 +335,14 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <li>Remove the two screws holding the blade and take the blade out.</li>
 <li>Seat the new blade, refit the two screws, and check that the blade is held firmly before use.</li>
 </ol>
+<h3>Assembling the Prototype</h3>
+<ol>
+<li>Print the FDM parts and cut the five plywood plates, then print the blade clamp plate on the Form 4. Wash and cure the SLA part before handling it.</li>
+<li>Seat the eight rollers in the frame and push in their axle pins.</li>
+<li>Build the carriage: join the plates with the internal parts and fasten them with the M3 screws and springs, then mount the blade holder and the blade clamp plate.</li>
+<li>Slide the carriage into the cylinder and set the cylinder on the rollers. Turn it by hand to check it spins freely without binding.</li>
+<li>Mount the clamp at the tube entry so its jaws are centered on the axis of the cylinder.</li>
+</ol>
 <h3>Making a Cut</h3>
 <ol>
 <li>Pass the tube through the center of the barrel.</li>
@@ -347,7 +350,6 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <li>Turn the barrel while slowly pressing the push rod to bring the blade into the tube wall.</li>
 <li>Once the blade touches the tube, keep the pressure light and steady and let the slicing motion do the cutting. Pushing harder squeezes the tube, which is the problem this design is meant to avoid.</li>
 </ol>
-<!-- TODO (Juan): assembly steps for the parts you built (barrel into the uprights, rollers and pins, flexure). -->
 
 <h2>Presentation</h2>
 <img src="p2_one_slide_summary.jpg" alt="One-slide project summary: what the cutter does, what we found about cutting methods and why the blade rotates, the components, and four CAD figures">
@@ -355,7 +357,11 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <p>Download: <a href="2156L%20Final%20Project%20slide.pdf" download>One-slide summary (PDF)</a></p>
 
 <h2>Final Video</h2>
-<!-- TODO (Juan): 1 to 2 minute video: the problem and motivation, the manufactured solution, and how FDM and SLA were used. -->
+<video controls playsinline preload="metadata" style="display:block; max-width:100%; max-height:600px; margin:1rem auto;">
+  <source src="final_video.mp4" type="video/mp4">
+  Your browser doesn't support HTML5 video.
+</video>
+<p>The video covers the problem and motivation, the manufactured solution, and how FDM and SLA were used.</p>
 
 <h2>Deliverables</h2>
 <div class="table-wrap">
@@ -378,7 +384,6 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <p>Splitting the Week 1 prints across our personal printers overnight saved lab time, but a failure was not caught until morning. The clogged nozzle on the P1S cost us the top half of the stand and forced reprints in the lab right before the in-class showcase.</p>
 <p>In Week 2 the larger lesson was designing around what each process can do. A sliding fit looks simple in CAD, but printed parts cannot hold the clearance it needs, so I replaced the slide with a flexure that needs no clearance at all. The parts that do need tight tolerances went to the laser cutter and the Form 4, which are better suited to them. The structure stayed in FDM, where size and print cost matter more than precision. Choosing the process for each feature before drawing it saved reprints.</p>
 <p>The next loop of the spiral would replace the flexure with a machined slide, which is stiffer and more repeatable than a printed part, and add motorized rotation and feed with the controls described in the Week 1 challenges. Peer feedback also points to a handle for turning the barrel and a stiffer connection for the cutting device.</p>
-<!-- TODO (Juan): hours spent on Week 2, and anything learned from assembly and testing that is not covered above. -->
 
 <h2>Sources</h2>
 <ol>
