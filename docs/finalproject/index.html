@@ -7,7 +7,7 @@ title: "Final Project – Rotary Medical Tube Cutter"
 
 <h2>Objective</h2>
 <p>Over two weeks, we use the Spiral Design Process to plan, prototype, test, and refine a working prototype that solves a real problem. The final prototype has to include parts from the manufacturing technologies used in class: FDM, SLA on the Form 4 (the SLA part can be no larger than about one quarter of the build plate), and the laser cutter.</p>
-<p>This page covers Week 1: choosing a problem, developing the first concept, and testing the critical features. This is a two-person project with James McAdam. We are building a rotary cutter for medical tubing that is used in quality control. It replaces an existing pneumatic chopping cutter that crushes thin tubes and leaves its blade exposed.</p>
+<p>The first half of this page covers Week 1: choosing a problem, developing the first concept, and testing the critical features. The second half covers Week 2: refining the prototype, manufacturing it with FDM, SLA, and laser cutting, and documenting the result. This is a two-person project with James McAdam. We are building a rotary cutter for medical tubing that is used in quality control. It replaces an existing pneumatic chopping cutter that crushes thin tubes and leaves its blade exposed.</p>
 
 <h2>Research</h2>
 
@@ -29,7 +29,7 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <h3>FDM Anisotropy</h3>
 <p>An FDM part is built from extruded lines of plastic laid down layer by layer. The strength inside a line is high, because the polymer chains are entangled. Between neighboring lines and between layers, the bond is weaker and the part has small voids [4][5]. As a result, a printed part is strong along the direction of the lines and weak across them, with the exact values depending on the polymer and on how well the layers fuse [4]. Formlabs cites an experiment where the yield strength of an FDM part in the Z direction was about 55% of its yield strength in the X direction [5]. That is one data point and the ratio changes with material and settings, but it shows that orientation is a design decision and not a slicer detail.</p>
 <p>This is especially important for pins. It is natural to print a tall cylinder standing up, but without the right safety factor that is the weakest way to make a part that has forces acting across it from mating parts. For the cutter, the axle pins and anything that carries the cutting load need to be oriented so the load runs along the layers, or be moved to a different process.</p>
-<h3>SLA Shrinkage</h3>
+<h3 id="sla-shrinkage-heading">SLA Shrinkage</h3>
 <p>An SLA print comes off the printer in a "green" state, where some polymer bonds are not fully formed. Post-curing with light and heat forms the missing bonds, which makes the part stronger and stiffer, but it also pulls the material together and causes minor shrinkage [6]. Formlabs builds the expected shrinkage into each resin's print settings, so a part printed and cured with the recommended steps should come out near its CAD size [6]. This means the compensation only works if the wash and cure steps are followed. Curing a resin beyond its optimum can also cause brittleness or warping, and each resin needs its own time and temperature [7].</p>
 <p>Formlabs does not publish a single shrinkage percentage. What it does publish for the Form 4 is the result after compensation. Features from 1 to 30 mm have a typical tolerance of &plusmn;0.15% with a lower limit of &plusmn;0.02 mm, and features from 31 to 80 mm have &plusmn;0.2% with a lower limit of &plusmn;0.06 mm [8].</p>
 <p>Any precision SLA part in the cutter, like the blade holder, will need its critical clearances checked after curing.</p>
@@ -64,7 +64,7 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <h3>7. Multi-angle phone stand</h3>
 <p>A phone stand with multiple angles so I can video call hands free.</p>
 
-<h2>Problem Selection</h2>
+<h2 id="problem-selection">Problem Selection</h2>
 <p><strong>Selected problem:</strong> a rotary medical tube cutter.</p>
 <p>This problem is the most mechanically demanding of the ones we considered, and it has the strongest case for solving something meaningful.</p>
 
@@ -135,7 +135,7 @@ title: "Final Project – Rotary Medical Tube Cutter"
 <p>The goal is to find issues we have not addressed yet and to show that the motion can be done rigidly and predictably without excessive binding. The prototype is fully FDM printed, but part of the point is to identify which parts would suit a different process. It also has to confirm which electronics package suits the design, so we can order parts in time for assembly.</p>
 
 <h3>Prints</h3>
-<p>The prototype took four prints because of the number of parts. The first two ran overnight on our personal printers, a Bambu Lab A1 and a P1S. The A1 print with the barrel and the bottom of the stand succeeded. The P1S print failed because of a clogged nozzle, and only the rollers finished. The remaining parts were printed in the lab on the Prusa Core One printers.</p>
+<p>The prototype took four prints because of the number of parts. The first two ran overnight on our personal printers, a Bambu Lab A1 and a P1S. The A1 print with the barrel and the bottom of the stand succeeded. The P1S print failed because of a clogged nozzle, and only the rollers finished. The remaining parts were reprinted in the lab on the Prusa Core One printers and finished just in time for assembly and the in-class showcase. Because the top half of the stand failed, only the bottom half was shown in class, but the motion is the same either way.</p>
 <div class="img-row">
 <img src="slicer_a1_barrel_stand.jpg" alt="Bambu Studio plate for the A1 with the barrel and the bottom of the stand in PLA at 0.25 mm layers">
 <img src="slicer_p1s_failed.jpg" alt="Bambu Studio plate for the P1S, a 6 hour 12 minute print using 217.69 g of PLA">
@@ -161,12 +161,229 @@ title: "Final Project – Rotary Medical Tube Cutter"
 </div>
 <!-- TODO: photos of the assembled prototype and the results of the rotation and lobe tests. -->
 
-<h2>Video Presentation</h2>
-<!-- TODO: add the 30-second video explaining the selected problem. -->
+<h1 id="week-2">Week 2: Refinement and Final Prototype</h1>
+
+<img src="p2_cad_side_view.png" alt="Side view of the second prototype: the barrel riding on rollers inside the frame, with the carriage housing on the right">
+
+<h2>Week 2 Objective</h2>
+<p>Week 1 showed that the barrel could spin on rollers and that a lobe could push the blade inward. It could not hold a tube or feed one through, so Week 2 is about turning that motion demo into something that can cut. The final prototype has to use at least two of our three processes, and ours uses all three: FDM, SLA on the Form 4, and the laser cutter. James McAdam and I split the build. My focus was fabrication and how the design accounts for it: choosing which process makes each part, running the FDM, laser, and SLA jobs, and the flexure, rollers, and uprights. James focused on the design of the tube clamp and the carriage, and his part of the work is documented on <a href="https://jmcadam4.github.io/James-McAdam-MEGR-2156-lab/finalprojectpt2/">his Part 2 page</a>.</p>
+
+<h2>Peer Feedback</h2>
+<p>Two classmates filled out the five-question peer feedback worksheet while James and I presented. Andy Chwalik's worksheet is on the first two images, and Jack Brandon's is on the third.</p>
+<div class="img-row">
+<img src="peer_feedback_1.jpg" alt="Andy Chwalik's peer feedback worksheet, questions 1 to 3, handwritten">
+<img src="peer_feedback_2.jpg" alt="Andy Chwalik's peer feedback worksheet, questions 4 and 5, handwritten">
+<img src="peer_feedback_3.jpg" alt="Jack Brandon's peer feedback worksheet, questions 1 to 3, handwritten">
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Question</th><th>Andy Chwalik</th><th>Jack Brandon</th></tr>
+<tr><td>Clarity</td><td>The problem is clearly defined. Add visuals.</td><td>The problem is hard to cut a pipe square and precisely. Visual aids would help less mechanically inclined readers.</td></tr>
+<tr><td>Functionality</td><td>Seems practical with FDM and laser cutting, and tolerances should not be an issue with either.</td><td>FDM makes sense for the rotating drum because of its size. SLA suits the cutting feature because that needs more precision.</td></tr>
+<tr><td>Creativity</td><td>Most innovative is a way to cut the pipe without touching it, and the whole mechanism supports that.</td><td>The design lends itself to automation, which could speed up pipe cutting compared with hand tools.</td></tr>
+<tr><td>User experience</td><td>The user inserts the pipe through the barrel and spins it. Add a handle to make it easier to spin.</td><td>Not on the scanned pages.</td></tr>
+<tr><td>Iteration focus</td><td>Improve the connection of the cutting device, and possibly add supports inside to stop sagging.</td><td>Not on the scanned pages.</td></tr>
+</table>
+</div>
+
+<h3>My Reflection on the Feedback</h3>
+<p>Both reviewers agreed the manufacturing plan was sound: FDM for the large rotating parts and a precise process for the cutting feature. That matched how we had already split the parts. Jack's point that SLA suits the cutting feature lines up with moving the blade clamp to the Form 4.</p>
+<p>Both also asked for more visuals to explain the problem. That was fair, since the problem is easy to describe but hard to picture. The page now shows the existing cutter, the microscope plate, and CAD of the new design next to the explanation, and the one-slide summary leads with what the cutter does and shows the assembly in section.</p>
+<p>Andy's iteration comments were the most useful for the design: the connection of the cutting device and sagging inside the barrel. Both point at how the blade carriage is held, which is the area the Week 2 flexure and the laser-cut carriage plates address. His handle idea would make the barrel easier to turn by hand. The final CAD has no handle, so it stays on the list for the next loop.</p>
+<!-- TODO (Juan): edit this reflection into your own voice, and state precisely what you changed because of the feedback (for example whether you added a handle or any internal supports). -->
+
+<h2>Refinement</h2>
+<p>These are the changes between the first and second prototype. The last column says who handled each one.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Area</th><th>Prototype 1</th><th>Prototype 2</th><th>Why</th><th>Owner</th></tr>
+<tr><td>Tube path</td><td>None, motion demo only</td><td>Tube feeds through the center of the barrel</td><td>A real cut needs a tube in the cutting zone</td><td>Both</td></tr>
+<tr><td>Blade depth</td><td>Depth slide pushed by a lobe</td><td>Flexure that bends to move the blade</td><td>Printed sliding parts cannot hold the clearance a slide needs</td><td>Me</td></tr>
+<tr><td>Stand and rollers</td><td>Upright stand with rollers on top and bottom</td><td>Updated upright with a cradle for the barrel, and eight rollers around the cylinder</td><td>Keeps the barrel centered on its axis while it spins</td><td>Me</td></tr>
+<tr><td>Tube holding</td><td>None</td><td>Geared clamp based on a four-bar linkage</td><td>Holds the tube centered so it cannot spin with the blade</td><td>James (design), both (fabrication)</td></tr>
+<tr><td>Carriage mounting</td><td>Bolted into the side of the barrel</td><td>Two laser-cut plates that fit inside the barrel</td><td>The laser cutter is more accurate than FDM for the tight-fit parts</td><td>James (design), me (fabrication)</td></tr>
+<tr><td>Blade clamp</td><td>FDM</td><td>SLA (Form 4)</td><td>Small, precise part that holds the razor blade</td><td>James (design), me (fabrication)</td></tr>
+</table>
+</div>
+
+<h3>Why the Blade Rotates</h3>
+<p>There are two main ways to cut these tubes: chop straight through, or cut around the perimeter while deepening the incision until the tube is fully cut. Chopping deforms the tube, so the design uses the second method. That raises the next question, which is whether the blade or the tube rotates. We rotate the blade, for two reasons. Rotating the tube would need a lot of torque, because the tube would be in torsion, and a tube that spins can flop. The blade is a Derby Professional single-edge razor blade, and the design handles tubes from 0.21 to 0.40 in.</p>
+<p>The final design has three subassemblies. The carriage holds the razor mechanism and the internal structures inside the cylinder. The cylinder seats on eight rollers set into the frame. The clamp holds the tube.</p>
+
+<h3>Flexure Instead of a Slide</h3>
+<p>The first prototype pushed a depth slide along a printed track. A slide only works smoothly if the clearance around it is small and consistent, and an FDM print cannot guarantee that. A flexure avoids the problem because there is no gap to hold: the part bends elastically to bring the blade toward the tube and springs back when the push is released. A production version would use a machined slide, which is stiffer and more repeatable, but for a printed prototype the flexure is the better choice.</p>
+<p>The flexure is printed in FDM, with its thin bending section oriented so the bend happens across the layer lines' strong direction rather than splitting between layers (see FDM Anisotropy above). It is sized so the blade travel needed to go through the tube wall comes from a small elastic deflection, which keeps the stress low and lets the part return to its starting position each time the push is released.</p>
+
+<h3>Stand and Rollers</h3>
+<p>The upright was redrawn so the barrel sits in a semicircular cradle, with a center post and a split block on top. The cylinder seats on eight rollers set into the frame around it, as the front section view later on this page shows. The layout sketch below locates the rollers from the two barrel diameters. Week 1 used only two rollers on top and two on the bottom. Part 1 named vibration as a main risk, because a small shift in the blade position between passes leaves scoring on the face being measured. Supporting the cylinder at eight points around its circumference keeps it centered and gives it less room to move.</p>
+
+<h3>CAD</h3>
+<div class="img-row">
+<img src="p2_cad_front_view.png" alt="Front view of the assembly: a square frame around the barrel ring, with a cross-shaped plate and a center hole for the tube">
+<img src="p2_cad_upright_v2.png" alt="Updated upright with a semicircular cradle for the barrel and a center post with a split block on top">
+</div>
+<img src="p2_cad_roller_layout.png" alt="Roller layout sketch: four rollers spaced 30 degrees apart under the barrel, with dimensions in inches" style="max-width:560px">
+<p><strong>Left to right:</strong> front view of the assembly, the updated upright, and the roller layout sketch. The sketch dimensions, in inches, set the pin holes, the roller diameter, and the two barrel diameters the rollers are located from.</p>
+<div class="img-row">
+<img src="p2_cad_carriage_front.png" alt="CAD of the carriage: two round plates inside the barrel, with the blade holder and the microscope-side opening on the front plate">
+<img src="p2_cad_carriage_side.png" alt="Side CAD of the carriage with the push rod on top, the plates holding the internal parts, and the blade at the bottom">
+<img src="p2_cad_clamp.png" alt="CAD of the tube clamp: two geared jaws around a center hole, with the linkage parts below">
+</div>
+<p><strong>Carriage and clamp CAD.</strong> Left and middle: the carriage with its two plates and the blade. Right: the geared tube clamp.</p>
+<p>The Week 1 prototype CAD is available as a download in the Week 1 section above.</p>
+
+<h3>Parametric Design</h3>
+<p>The carriage and clamp were modeled around parameters, so most of their dimensions change from a variable table instead of by editing sketches. The threaded insert holes are one example: <code>#tap_d</code>, <code>#hs_d</code>, and <code>#hs_dep</code> set the tap hole diameter, the insert hole diameter, and the insert hole depth. If the first test fit showed the holes were wrong for the inserts, changing one value would update every hole at once.</p>
+
+<h2>Manufacturing</h2>
+
+<h3>Designing for Manufacturing</h3>
+<p>Every part was assigned to a process before it was detailed, based on what that process can hold.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Part</th><th>Process</th><th>Why this process</th></tr>
+<tr><td>Barrel shell, uprights, rollers, internal carriage parts, clamp links</td><td>FDM</td><td>Large or low-precision parts that are cheap to reprint. Load-bearing parts should be oriented so the load runs along the layers (see FDM Anisotropy).</td></tr>
+<tr><td>Blade depth flexure</td><td>FDM</td><td>A bending part needs no sliding clearance, so it avoids the tolerance FDM cannot hold.</td></tr>
+<tr><td>Carriage plates (5 parts)</td><td>Laser-cut plywood</td><td>Accurate outlines and hole positions for the tight-fit parts.</td></tr>
+<tr><td>Blade clamp plate</td><td>SLA (Form 4)</td><td>Small, fine-featured part that holds the razor blade; fits well under the one-quarter build plate limit.</td></tr>
+</table>
+</div>
+
+<h3>FDM Printing</h3>
+<p>The Week 2 FDM parts came from three print jobs. The structure and everything that did not need tight tolerances stayed in FDM: the barrel shell, the internal carriage parts, the clamp links, the uprights, and the rollers.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Job</th><th>Printer</th><th>Material</th><th>Settings</th><th>Parts</th><th>Time and filament</th></tr>
+<tr><td>1</td><td>Prusa Core One, 0.4 mm nozzle</td><td>PETG</td><td>0.20 mm SPEED, 35% infill, supports for enforcers only</td><td>Barrel shell, carriage parts (depth collar, sample stop, front and rear clips, lobe and push rod), clamp parts (coupler, carrier jaw, cranks A and B)</td><td>18 h 49 min, 623.66 g</td></tr>
+<tr><td>2</td><td>Bambu Lab P1S, 0.4 mm nozzle</td><td>PLA</td><td>0.20 mm Standard, 3 wall loops</td><td>Uprights with the semicircular barrel cradle, and a mounting block</td><td>Not shown in the slicer screenshot</td></tr>
+<tr><td>3</td><td>Prusa Core One, 0.4 mm nozzle</td><td>PLA</td><td>0.20 mm SPEED, 15% infill</td><td>8 rollers</td><td>2 h 21 min, 88.89 g</td></tr>
+</table>
+</div>
+<img src="p2_slicer_prusa_barrel_carriage_clamp.jpg" alt="PrusaSlicer plate with the barrel shell, the carriage parts, and the clamp parts in PETG, estimated 18 hours 49 minutes and 623.66 grams">
+<p><strong>Job 1.</strong> The barrel shell and the small carriage and clamp parts share one plate.</p>
+<div class="img-row">
+<img src="p2_slicer_bambu_uprights.jpg" alt="Bambu Studio plate for the P1S with two semicircular upright cradles and a block, PLA at 0.20 mm Standard">
+<img src="p2_slicer_prusa_rollers.jpg" alt="PrusaSlicer plate with eight rollers in PLA, 2 hours 21 minutes and 88.89 grams">
+</div>
+<p><strong>Jobs 2 and 3.</strong> Left: the uprights on the P1S. Right: eight rollers on a Prusa Core One.</p>
+
+<h3>Laser Cutting</h3>
+<div class="img-row">
+<img src="p2_laser_inkscape_layout.png" alt="Inkscape layout with three rectangular tabbed plates and two round plates with slots and a center hole">
+<img src="p2_laser_epilog_job.png" alt="Epilog job manager with the cut paths overlaid on the camera view of the plywood, vector process at 15 percent speed, 100 percent power, 3 cycles">
+</div>
+<p>The flat parts were laid out in Inkscape: two round plates that fit inside the barrel and three rectangular plates with tabs, five parts in one job. The drawing was sent to the Epilog LA 3 and lined up on the camera view of the plywood sheet. Wood was the right choice for these parts because the plates set the position of the sliding parts, and the laser holds outlines and hole positions much more accurately than FDM.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Setting</th><th>Value</th></tr>
+<tr><td>Machine</td><td>Epilog LA 3</td></tr>
+<tr><td>Material</td><td>Plywood, 0.25 in</td></tr>
+<tr><td>Process</td><td>Vector</td></tr>
+<tr><td>Speed / power / frequency</td><td>15% / 100% / 100%</td></tr>
+<tr><td>Cycles</td><td>3</td></tr>
+<tr><td>Vector sorting</td><td>Inside-out</td></tr>
+<tr><td>Focus</td><td>Plunger</td></tr>
+<tr><td>Estimated run time</td><td>22 min 37 s</td></tr>
+</table>
+</div>
+<p>Inside-out sorting cuts the holes and slots before the outlines, so each part stays held in the sheet while its inner features are cut. Three passes at low speed were needed to get through the full 0.25 in of plywood.</p>
+<p><strong>Kerf.</strong> The job was run with no extra offset, so the parts come out slightly smaller than drawn and the holes slightly larger, by half the kerf on each edge, as the kerf research above describes. That is acceptable for these plates because the fits that matter are located by the printed parts and fasteners, not by a press fit between two cut edges. If a cut feature had to be a tight fit, the next step would be to cut a small test piece, measure the kerf, and offset the cut paths by half of it.</p>
+<video controls muted loop playsinline preload="metadata" style="max-width:100%; max-height:600px; margin:1rem auto; display:block;">
+  <source src="laser_cut_1.mp4" type="video/mp4">
+</video>
+<div class="img-row">
+<video controls muted loop playsinline preload="metadata" style="max-height:500px;"><source src="laser_cut_2.mp4" type="video/mp4"></video>
+<video controls muted loop playsinline preload="metadata" style="max-height:500px;"><source src="laser_cut_3.mp4" type="video/mp4"></video>
+</div>
+
+<h3>SLA Printing</h3>
+<img src="p2_sla_preform_blade_clamp.png" alt="PreForm with the blade clamp plate on supports and a raft on the Form 4 build plate, a 27 minute print" style="max-width:560px">
+<p>The blade clamp plate is the SLA part. It is small and has to hold the razor blade flat and in the right place, so it benefits from SLA's fine detail and even strength in every direction. It takes up a small corner of the Form 4 build plate, well under the one-quarter limit.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Setting</th><th>Value</th></tr>
+<tr><td>Printer</td><td>Formlabs Form 4</td></tr>
+<tr><td>Material</td><td>Grey V5</td></tr>
+<tr><td>Layer thickness</td><td>0.100 mm</td></tr>
+<tr><td>Layers</td><td>159</td></tr>
+<tr><td>Print time</td><td>27 min</td></tr>
+<tr><td>Volume (model / supports / raft)</td><td>0.76 / 0.43 / 1.84 mL (3.03 mL total)</td></tr>
+<tr><td>Support touchpoints</td><td>52</td></tr>
+</table>
+</div>
+<p><strong>Shrinkage.</strong> As covered in the <a href="#sla-shrinkage-heading">SLA Shrinkage</a> research above, Formlabs builds shrinkage compensation into the print settings, so the part should come out near its CAD size if the wash and cure steps are followed. For this part, the dimension that matters is the pair of screw holes that hold the blade, so those are what get checked against the hardware after curing.</p>
+
+<h2>Final Prototype</h2>
+<img src="p2_final_assembly_render.jpg" alt="Render of the full assembly: the cylinder seated on orange rollers in the frame, with the carriage and blade at the right end">
+<p><strong>Full assembly.</strong> The cylinder sits on its rollers inside the frame, and the carriage with the blade is at the end where the tube is cut.</p>
+<div class="img-row">
+<img src="p2_fig1_side_section.jpg" alt="Side section view of the full assembly showing the cylinder, rollers, carriage, and blade">
+<img src="p2_fig4_front_section_rollers.jpg" alt="Front section view with eight orange rollers around the cylinder and the carriage inside">
+</div>
+<div class="img-row">
+<img src="p2_fig3_carriage_assembly.jpg" alt="Carriage assembly: two round plates joined by the internal structure, with the blade holder on the front plate">
+<img src="p2_fig2_clamp_assembly.jpg" alt="Clamp assembly: geared jaws around a center hole with the linkage parts beside them">
+</div>
+<p><strong>Section views and subassemblies.</strong> Top left: side section of the full assembly. Top right: front section showing the eight rollers around the cylinder. Bottom left: the carriage. Bottom right: the clamp.</p>
+<p>The three subassemblies fit together in this order of nesting: the carriage goes inside the cylinder, the cylinder seats on the eight rollers in the frame, and the clamp holds the tube on the axis of the cylinder. Parts made by FDM (the cylinder, frame, rollers, and internal carriage parts), laser cutting (the carriage plates), and SLA (the blade clamp) all meet in this assembly, so each interface had to be dimensioned with the process that made each side in mind.</p>
+<!-- TODO (Juan): photos of the physical prototype from a few angles, a close-up of the blade carriage, and the test result: did it cut a tube? A cut face next to one from the pneumatic cutter would be ideal. -->
+
+<h2>Assembly and Use Instructions</h2>
+<h3>Replacing the Blade</h3>
+<ol>
+<li>Rotate the barrel 90&deg; so the blade mounting hardware is within reach.</li>
+<li>Remove the two screws holding the blade and take the blade out.</li>
+<li>Seat the new blade, refit the two screws, and check that the blade is held firmly before use.</li>
+</ol>
+<h3>Assembling the Prototype</h3>
+<ol>
+<li>Print the FDM parts and cut the five plywood plates, then print the blade clamp plate on the Form 4. Wash and cure the SLA part before handling it.</li>
+<li>Seat the eight rollers in the frame and push in their axle pins.</li>
+<li>Build the carriage: join the plates with the internal parts and fasten them with the M3 screws and springs, then mount the blade holder and the blade clamp plate.</li>
+<li>Slide the carriage into the cylinder and set the cylinder on the rollers. Turn it by hand to check it spins freely without binding.</li>
+<li>Mount the clamp at the tube entry so its jaws are centered on the axis of the cylinder.</li>
+</ol>
+<h3>Making a Cut</h3>
+<ol>
+<li>Pass the tube through the center of the barrel.</li>
+<li>Release the clamp so it closes on the tube and holds it.</li>
+<li>Turn the barrel while slowly pressing the push rod to bring the blade into the tube wall.</li>
+<li>Once the blade touches the tube, keep the pressure light and steady and let the slicing motion do the cutting. Pushing harder squeezes the tube, which is the problem this design is meant to avoid.</li>
+</ol>
+
+<h2>Presentation</h2>
+<img src="p2_one_slide_summary.jpg" alt="One-slide project summary: what the cutter does, what we found about cutting methods and why the blade rotates, the components, and four CAD figures">
+<p>This is the one-slide summary James and I presented. It states what the cutter does, explains why the blade rotates instead of the tube, names the three components, and shows the assembly in section.</p>
+<p>Download: <a href="2156L%20Final%20Project%20slide.pdf" download>One-slide summary (PDF)</a></p>
+
+<h2>Final Video</h2>
+<video controls playsinline preload="metadata" style="display:block; max-width:100%; max-height:600px; margin:1rem auto;">
+  <source src="final_video.mp4" type="video/mp4">
+  Your browser doesn't support HTML5 video.
+</video>
+<p>The video covers the problem and motivation, the manufactured solution, and how FDM and SLA were used.</p>
+
+<h2>Deliverables</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Requirement</th><th>Where</th></tr>
+<tr><td>Clearly defined problem solved with 3D printing</td><td><a href="#problem-selection">Problem Selection</a></td></tr>
+<tr><td>Uses both FDM and SLA (Form 4)</td><td>Manufacturing: FDM Printing, SLA Printing</td></tr>
+<tr><td>SLA print about a quarter of the Form 4 plate or less</td><td>Manufacturing: SLA Printing</td></tr>
+<tr><td>Refined 3D model</td><td>Refinement: CAD</td></tr>
+<tr><td>Printed prototype</td><td>Final Prototype</td></tr>
+<tr><td>SLA shrinkage research</td><td>Research: SLA Shrinkage</td></tr>
+<tr><td>Modifications based on testing and feedback</td><td>Refinement</td></tr>
+<tr><td>Final 3D model with design improvements</td><td>Refinement: CAD</td></tr>
+<tr><td>Documentation with photos, notes, and instructions</td><td>Final Prototype, Assembly and Use Instructions</td></tr>
+<tr><td>Final video (1 to 2 minutes)</td><td>Final Video</td></tr>
+</table>
+</div>
 
 <h2>Lessons Learned</h2>
-<p>Splitting the print across our personal printers overnight saved lab time, but it meant a failure was not caught until morning. The clogged nozzle on the P1S cost us parts and forced reprints in the lab right before the in-class showcase.</p>
-<!-- TODO: in-class feedback, what changes in the next loop of the spiral, my own part of the work, and time spent. -->
+<p>Splitting the Week 1 prints across our personal printers overnight saved lab time, but a failure was not caught until morning. The clogged nozzle on the P1S cost us the top half of the stand and forced reprints in the lab right before the in-class showcase.</p>
+<p>In Week 2 the larger lesson was designing around what each process can do. A sliding fit looks simple in CAD, but printed parts cannot hold the clearance it needs, so I replaced the slide with a flexure that needs no clearance at all. The parts that do need tight tolerances went to the laser cutter and the Form 4, which are better suited to them. The structure stayed in FDM, where size and print cost matter more than precision. Choosing the process for each feature before drawing it saved reprints.</p>
+<p>The next loop of the spiral would replace the flexure with a machined slide, which is stiffer and more repeatable than a printed part, and add motorized rotation and feed with the controls described in the Week 1 challenges. Peer feedback also points to a handle for turning the barrel and a stiffer connection for the cutting device.</p>
 
 <h2>Sources</h2>
 <ol>
