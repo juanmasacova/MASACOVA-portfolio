@@ -51,9 +51,8 @@ Projects sort by `number`.
 
 | File | Where it shows |
 |---|---|
-| `docs/assets/img/about/headshot.jpg` | About |
-| `docs/assets/img/projects/uav-aguila/hero.jpg`, `process-1..3.jpg` | UAV AGUILA |
-| `docs/assets/img/projects/almond-dispenser/hero.jpg`, `process-1..3.jpg` | Almond Dispenser |
-| `docs/assets/img/projects/lamp-1/hero.jpg`, `process-1..3.jpg` | LAMP 1 |
-| `docs/assets/img/projects/lamp-2/hero.jpg`, `process-1..3.jpg` | LAMP 2 |
-| `docs/assets/resume.pdf` | Resume download |
+| `docs/assets/img/about/headshot.jpg` | About (still missing) |
+| `docs/assets/img/projects/lamp-1/hero.jpg`, `process-1..3.jpg` | LAMP 1 (still missing) |
+| `docs/assets/resume.pdf` | Resume download (still missing) |
+
+Filled Dec 29 from Juan's own work: AGUILA (UAV-AGUILA repo: tour preview, general arrangement, Rev 0 sizing chart), Almond Dispenser (lab L08 photos and CAD), LAMP 2 (lab L09 photos and CAD).
