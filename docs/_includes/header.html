@@ -1,0 +1,10 @@
+<header class="site-header">
+  <a class="brand" href="{{ '/' | relative_url }}" aria-label="Home">
+    <span class="mark" aria-hidden="true"><i class="sq"></i><i class="ci"></i><i class="tr"></i></span>
+    <span class="brand-name">{{ site.title }}</span>
+  </a>
+  <nav class="site-nav">
+    <a href="{{ '/' | relative_url }}#work"{% if page.url == "/" %} class="is-active"{% endif %}>Work</a>
+    <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} class="is-active"{% endif %}>About</a>
+  </nav>
+</header>

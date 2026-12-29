@@ -1,0 +1,29 @@
+---
+title: Home
+---
+<section class="hero">
+  <div class="hero-grid">
+    <h1 class="display">Design.<br>Engineer.<br>Build.</h1>
+    <div class="hero-shapes" aria-hidden="true">
+      <i class="sq"></i><i class="ci"></i><i class="tr"></i>
+    </div>
+  </div>
+  <div class="index-row">
+    <span>Mechanical design</span>
+    <span>Physical products</span>
+    <span>Aerospace</span>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="section-head">
+    <h2 class="label">Selected work</h2>
+    <span class="count">{{ site.projects | size }}</span>
+  </div>
+  <div class="grid">
+    {% assign sorted = site.projects | sort: "number" %}
+    {% for p in sorted %}
+      {% include project-card.html project=p %}
+    {% endfor %}
+  </div>
+</section>

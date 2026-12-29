@@ -1,0 +1,15 @@
+<a class="card" href="{{ include.project.url | relative_url }}">
+  <div class="card-media">
+    {% if include.project.cover %}
+      <img src="{{ include.project.cover | relative_url }}" alt="{{ include.project.title }}" loading="lazy">
+    {% else %}
+      <div class="card-blank" aria-hidden="true"></div>
+    {% endif %}
+  </div>
+  <div class="card-meta">
+    <span class="num">{{ include.project.number }}</span>
+    <span class="disc">{{ include.project.discipline }}</span>
+  </div>
+  <h3 class="card-title">{{ include.project.title }}</h3>
+  <p class="card-sum">{{ include.project.summary }}</p>
+</a>

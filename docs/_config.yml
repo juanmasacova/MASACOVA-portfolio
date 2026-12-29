@@ -1,0 +1,24 @@
+title: MASACOVA
+tagline: Mechanical design. Physical products.
+description: Design portfolio of Juan Martínez-Sagarra. Mechanical design, product, aerospace.
+baseurl: "/MASACOVA-portfolio"
+markdown: kramdown
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+
+exclude:
+  - models/README.md

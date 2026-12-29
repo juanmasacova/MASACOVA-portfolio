@@ -1,0 +1,48 @@
+---
+layout: default
+---
+<article class="project">
+  <header class="project-head">
+    <div class="index-row">
+      <span class="num">{{ page.number }}</span>
+      <span>{{ page.discipline }}</span>
+      <span>{{ page.year }}</span>
+    </div>
+    <h1 class="display">{{ page.title }}</h1>
+    <p class="lede">{{ page.summary }}</p>
+  </header>
+
+  {% if page.model %}
+  <!-- 3D viewer slot. Later: exploded GLB view (model-viewer is a candidate). -->
+  <section class="viewer" data-model="{{ page.model | relative_url }}">
+    <div class="viewer-frame"><span>3D VIEW — COMING</span></div>
+    <div class="viewer-controls">
+      <button type="button" disabled>Assemble</button>
+      <button type="button" disabled>Explode</button>
+    </div>
+  </section>
+  {% elsif page.cover %}
+  <figure class="hero-media"><img src="{{ page.cover | relative_url }}" alt="{{ page.title }}"></figure>
+  {% endif %}
+
+  {% if page.specs %}
+  <dl class="specs">
+    {% for s in page.specs %}
+      <div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>
+    {% endfor %}
+  </dl>
+  {% endif %}
+
+  <div class="project-body">
+    {{ content }}
+  </div>
+
+  {% assign sorted = site.projects | sort: "number" %}
+  {% for p in sorted %}{% if p.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
+  {% assign next_i = i | plus: 1 %}
+  {% if sorted[next_i] %}
+  <a class="next" href="{{ sorted[next_i].url | relative_url }}">
+    <span>Next</span><strong>{{ sorted[next_i].title }}</strong>
+  </a>
+  {% endif %}
+</article>
