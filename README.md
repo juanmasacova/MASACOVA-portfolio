@@ -51,7 +51,6 @@ Projects sort by `number`.
 
 | File | Where it shows |
 |---|---|
-| `docs/assets/img/about/headshot.jpg` | About (still missing) |
 | `docs/assets/img/projects/lamp-1/hero.jpg`, `process-1..3.jpg` | LAMP 1 (still missing) |
 | `docs/assets/resume.pdf` | Resume download (still missing) |
 
