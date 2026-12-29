@@ -1,0 +1,78 @@
+---
+title: Resume
+---
+<section class="resume">
+  <h1 class="display page-title">Resume</h1>
+
+  {% assign pdf = site.static_files | where: "path", "/assets/resume.pdf" | first %}
+  {% if pdf %}
+  <a class="record" href="{{ '/assets/resume.pdf' | relative_url }}"><span>Download PDF</span><strong>↓</strong></a>
+  {% else %}
+  <div class="slot slot-line"><span>docs/assets/resume.pdf</span></div>
+  {% endif %}
+
+  <div class="block">
+    <h2 class="label">Experience</h2>
+    <ol class="timeline">
+      <li>
+        <span class="when">2025 — Now</span>
+        <div>
+          <h3>Nuvotronics (Cubic Defense)</h3>
+          <p class="role">Mechanical Engineering Intern. Durham, NC</p>
+          <p>Fixtures, tooling and GD&amp;T drawings for space and defense telecom hardware. SolidWorks automation.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">Current</span>
+        <div>
+          <h3>Design/Build/Fly, UNC Charlotte</h3>
+          <p class="role">Fabrication Member. Charlotte, NC</p>
+          <p>Competition aircraft: laser-cut spars, carbon fiber shells, MonoKote covering, avionics placement. PDR and mechanism support.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2019 — 2023</span>
+        <div>
+          <h3>Falcon Fury Robotics (FRC)</h3>
+          <p class="role">VP, Mechanical</p>
+          <p>Led a 30-student mechanical team. Designed, machined and assembled electromechanical and pneumatic subsystems.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="block">
+    <h2 class="label">Education</h2>
+    <ol class="timeline">
+      <li>
+        <span class="when">2028</span>
+        <div>
+          <h3>UNC Charlotte</h3>
+          <p class="role">B.S. Mechanical Engineering, aerospace concentration. Minor in French</p>
+          <p>Mechanics of Materials, Dynamic Systems, Fluid Mechanics, Materials Science, Mechatronics, Manufacturing Systems, Computer Methods for Engineering.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="block">
+    <h2 class="label">Other projects</h2>
+    <ul class="plain">
+      <li><strong>4-DOF robot arm.</strong> Links, gearboxes, end effector. 300 g at 0.5 m reach.</li>
+      <li><strong>Face-tracking pan-tilt.</strong> Mechanical design, electronics, OpenCV vision.</li>
+      <li><strong>5-inch FPV drone.</strong> 249 g. Selected and built.</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h2 class="label">Skills</h2>
+    <dl class="specs specs-tight">
+      <div><dt>CAD</dt><dd>SolidWorks, Creo, Fusion 360, GD&amp;T</dd></div>
+      <div><dt>Analysis</dt><dd>FEA, FMEA, frequency and motion simulation, MATLAB</dd></div>
+      <div><dt>Shop</dt><dd>3D printing, laser cutting, lathe, mill, CNC</dd></div>
+      <div><dt>Electronics</dt><dd>Arduino, Raspberry Pi, ESP32</dd></div>
+      <div><dt>Certified</dt><dd>SolidWorks Design Associate</dd></div>
+      <div><dt>Languages</dt><dd>Spanish, Catalan, English, French</dd></div>
+    </dl>
+  </div>
+</section>

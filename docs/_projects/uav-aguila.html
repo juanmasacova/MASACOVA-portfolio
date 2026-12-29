@@ -1,0 +1,59 @@
+---
+title: UAV AGUILA
+number: "01"
+year: 2026 —
+discipline: Aerospace
+summary: Autonomous VTOL. Carries a 33 cl can to a point, drops it, comes back.
+cover: /assets/img/projects/uav-aguila/hero.jpg
+specs:
+  - label: Role
+    value: Solo. Full engineering cycle
+  - label: Configuration
+    value: Fixed wing, three tilting rotors
+  - label: Payload
+    value: 33 cl can, 385 g
+  - label: Mass ceiling
+    value: 1.9 kg MTOW
+  - label: Mission
+    value: 4 km, waypoint autonomy
+  - label: Status
+    value: Revision 1. Drawn and simulated
+gallery:
+  - src: /assets/img/projects/uav-aguila/process-1.jpg
+    caption: Revision 1 CAD
+  - src: /assets/img/projects/uav-aguila/process-2.jpg
+    caption: Simulation
+  - src: /assets/img/projects/uav-aguila/process-3.jpg
+    caption: Hardware
+record:
+  label: Full engineering record
+  url: https://juanmasacova.github.io/UAV-AGUILA/
+---
+<section class="block">
+  <h2 class="label">01 — Mission</h2>
+  <p>Carry one 33 cl can to a commanded point. Release it within 3 m. Return.</p>
+  <p>Take off and land inside a 2 m circle. Fly an uploaded waypoint mission with no pilot input. Design point: 4 km of flight.</p>
+</section>
+
+<section class="block">
+  <h2 class="label">02 — Revision 0</h2>
+  <p>Started as a two-motor tilt-wing. Chosen over a quadplane on purpose: no dead weight in cruise.</p>
+  <p>Four problems surfaced. No yaw effector. No independent pitch. No motor redundancy. A transition through a stalled wing. All four were hover or transition problems. Reversed before any hardware was ordered.</p>
+</section>
+
+<section class="block">
+  <h2 class="label">03 — Revision 1</h2>
+  <p>Fixed wing. The rotors tilt, not the wing. Two rotors on the wing for pitch and roll. One at the tail, tilting sideways for yaw.</p>
+  <p>Three T-MOTOR MN3110 motors. 11 in props. Pixhawk 6C. 1.9 kg design ceiling.</p>
+</section>
+
+<section class="block">
+  <h2 class="label">04 — Test ladder</h2>
+  <p>Five blocks: hover, hover delivery, wing-borne, transition, range. Each one flown and measured before the next.</p>
+  <p>Block 2 is a complete mission on its own: autonomous VTOL delivery, short range.</p>
+</section>
+
+<section class="block">
+  <h2 class="label">05 — Status</h2>
+  <p>21 simulated tests. Nothing built or measured yet. Every number stays open until it is.</p>
+</section>

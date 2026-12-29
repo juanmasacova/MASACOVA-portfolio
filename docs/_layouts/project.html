@@ -22,7 +22,7 @@ layout: default
     </div>
   </section>
   {% elsif page.cover %}
-  <figure class="hero-media"><img src="{{ page.cover | relative_url }}" alt="{{ page.title }}"></figure>
+  <figure class="hero-media">{% include img.html src=page.cover alt=page.title %}</figure>
   {% endif %}
 
   {% if page.specs %}
@@ -36,6 +36,26 @@ layout: default
   <div class="project-body">
     {{ content }}
   </div>
+
+  {% if page.gallery %}
+  <section class="block">
+    <h2 class="label">Process</h2>
+    <div class="gallery">
+      {% for g in page.gallery %}
+      <figure>
+        {% include img.html src=g.src alt=g.caption lazy=true %}
+        <figcaption>{{ g.caption }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if page.record %}
+  <a class="record" href="{{ page.record.url }}">
+    <span>{{ page.record.label }}</span><strong>→</strong>
+  </a>
+  {% endif %}
 
   {% assign sorted = site.projects | sort: "number" %}
   {% for p in sorted %}{% if p.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
