@@ -157,6 +157,12 @@ h2, h3 { font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; }
   margin-bottom: 40px;
 }
 
+.hero-name {
+  font-size: clamp(2.2rem, 7vw, 6.5rem);
+  line-height: 0.92;
+  overflow-wrap: anywhere;
+}
+
 .hero-shapes { display: grid; grid-template-columns: repeat(3, clamp(36px, 6vw, 88px)); gap: 8px; }
 .hero-shapes i { display: block; aspect-ratio: 1; }
 .hero-shapes .sq { background: var(--blue); }
